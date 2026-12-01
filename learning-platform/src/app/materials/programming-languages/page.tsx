@@ -6,8 +6,20 @@ export default function ProgrammingLanguagesPage() {
       permission="basicProgramming"
       eyebrow="BASIC MATERIALS · PROGRAMMING"
       title="프로그래밍 언어"
-      description="Python·C/C++ 등 언어별 학습 자료를 정리합니다."
-      items={[]}
+      description=""
+      hideIntro
+      items={[
+        {
+          title: "파이썬",
+          description: "",
+          href: "/materials/programming-languages/python",
+        },
+        {
+          title: "C언어",
+          description: "",
+          href: "/materials/programming-languages/c-language",
+        },
+      ]}
     />
   );
 }
