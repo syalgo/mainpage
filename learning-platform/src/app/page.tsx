@@ -1,13 +1,10 @@
 import Link from "next/link";
 
 const sections = [
-  { href: "/materials", label: "기본교재", tag: "ALL STUDENTS" },
-  { href: "/computer-literacy-2", label: "컴퓨터활용능력 2급", tag: "COMPUTER LITERACY 2" },
-  { href: "/specialized", label: "디미고 입학전형 대비", tag: "DIMIGO" },
-  { href: "/specialized/daedeok-software", label: "대덕소마고 입학전형 대비", tag: "DAEDEOK SW" },
-  { href: "/specialized/hwaseong-gifted", label: "화성시 영재교육원 대비", tag: "HWASEONG GIFTED" },
+  { href: "/materials", label: "기본 교재", tag: "BASIC MATERIALS" },
+  { href: "/certifications", label: "자격증", tag: "CERTIFICATIONS" },
+  { href: "/admissions", label: "입학전형", tag: "ADMISSIONS" },
   { href: "/koi", label: "정보올림피아드 대비", tag: "KOI · ALGORITHM" },
-  { href: "/specialized/suwon-hightech", label: "수원하이텍고 입학전형 대비", tag: "SUWON HITECH" },
 ];
 
 export default function Home() {
@@ -16,7 +13,7 @@ export default function Home() {
       <div className="section-heading">
         <span className="eyebrow">COURSES</span>
         <h1>학습 메뉴</h1>
-        <p>학생의 수강 과정에 따라 접근 권한을 각각 부여합니다.</p>
+        <p>학생의 수강 과정에 따라 세부 학습 항목별로 접근 권한을 부여합니다.</p>
       </div>
 
       <div className="course-grid home-course-grid">
