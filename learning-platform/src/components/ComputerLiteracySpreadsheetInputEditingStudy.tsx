@@ -222,6 +222,26 @@ const theory:T[]=[
 ]}
 ];
 
+const theoryFigures:Record<string,{src:string;alt:string}> = {
+  "08": { src: "/computer-literacy-2/spreadsheet-general/input-editing/theory-08-series.svg", alt: "연속 데이터 대화상자" },
+  "09": { src: "/computer-literacy-2/spreadsheet-general/input-editing/theory-09-validation.svg", alt: "데이터 유효성 검사 대화상자" },
+  "11": { src: "/computer-literacy-2/spreadsheet-general/input-editing/theory-11-find.svg", alt: "찾기 및 바꾸기 대화상자" },
+  "14": { src: "/computer-literacy-2/spreadsheet-general/input-editing/theory-14-paste-special.svg", alt: "선택하여 붙여넣기 대화상자" },
+};
+
+const questionFigures:Record<number,{src:string;alt:string}> = {
+  2: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q02-list.svg", alt: "대표기출 2번 워크시트 보기" },
+  8: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q08-fill.svg", alt: "대표기출 8번 채우기 핸들 보기" },
+  10: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q10-series.svg", alt: "대표기출 10번 연속 데이터 보기" },
+  12: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q12-clear.svg", alt: "대표기출 12번 셀 범위 보기" },
+  14: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q14-find.svg", alt: "대표기출 14번 찾기 및 바꾸기 보기" },
+  16: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q16-selection.svg", alt: "대표기출 16번 선택 영역 보기" },
+  17: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q17-decimal.svg", alt: "대표기출 17번 소수점 자동 삽입 옵션 보기" },
+  19: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q19-paste.svg", alt: "대표기출 19번 선택하여 붙여넣기 보기" },
+  25: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q25-format-table.svg", alt: "대표기출 25번 사용자 지정 표시 형식 표" },
+  29: { src: "/computer-literacy-2/spreadsheet-general/input-editing/q29-conditional.svg", alt: "대표기출 29번 조건부 서식 워크시트 보기" },
+};
+
 const questions:Q[]=[
 {number:1,question:"다음 중 데이터 입력에 대한 설명으로 옳지 않은 것은?",choices:["데이터를 입력하는 도중에 입력을 취소하려면 Esc를 누른다.","셀 안에서 줄을 바꾸어 데이터를 입력하려면 Alt + Enter를 누른다.","텍스트, 텍스트/숫자 조합, 날짜, 시간 데이터는 셀에 입력하는 처음 몇 자가 해당 열의 기존 내용과 일치하면 자동으로 입력된다.","여러 셀에 동일한 데이터를 입력하려면 해당 셀을 범위로 지정하여 데이터를 입력한 후 Ctrl + Enter를 누른다."],answer:2,explanation:"셀 내용 자동 완성은 문자 데이터에만 적용됩니다. 숫자, 날짜, 시간 데이터에는 자동 완성이 적용되지 않습니다."},
 {number:2,question:"워크시트의 A2:A4에 '컴퓨터', '전자', '프로그램'이 입력되어 있다. A5 셀에서 이 문자열 목록을 표시하여 입력하기 위한 키 조작으로 옳은 것은?",choices:["Ctrl + ↓","Alt + ↓","Shift + ↓","Tab + ↓"],answer:1,explanation:"셀을 선택하고 Alt + ↓를 누르면 같은 열에 입력된 문자열 목록이 표시됩니다."},
@@ -263,10 +283,10 @@ export default function ComputerLiteracySpreadsheetInputEditingStudy(){
   <div className="win10-print-actions"><button type="button" className="primary-button" onClick={printTheory}>이론 출력하기</button></div>
   <section className="win10-print-area">
    <div className="win10-section-title"><span>핵심요약</span><h2>입력 및 편집</h2></div>
-   {theory.map(s=><article className="win10-theory-card" key={s.number}><h3><span>{s.number}</span> {s.title}</h3><ul>{s.items.map((item,i)=><li key={i}>{item}</li>)}</ul></article>)}
+   {theory.map(s=><article className="win10-theory-card" key={s.number}><h3><span>{s.number}</span> {s.title}</h3><ul>{s.items.map((item,i)=><li key={i}>{item}</li>)}</ul>{theoryFigures[s.number]&&<img src={theoryFigures[s.number].src} alt={theoryFigures[s.number].alt} style={{width:"100%",height:"auto",margin:"16px 0 4px",borderRadius:12,border:"1px solid #e5e7eb"}} />}</article>)}
   </section>
   <section className="win10-quiz"><div className="win10-section-title"><span>대표기출문제</span><h2>1장 문제</h2></div><div className="win10-quiz-list">
-  {questions.map(q=>{const picked=selected[q.number];const isChecked=checked[q.number];return <article className="win10-question-card" key={q.number}><div className="win10-question-title"><span>{q.number}</span><h3>{q.question}</h3></div><div className="win10-choice-list">{q.choices.map((choice,index)=><button key={choice} type="button" className={"win10-choice "+(picked===index?"selected ":"")+(isChecked&&index===q.answer?"correct ":"")+(isChecked&&picked===index&&picked!==q.answer?"wrong":"")} onClick={()=>{setSelected(c=>({...c,[q.number]:index}));setChecked(c=>({...c,[q.number]:false}));}}><span>{["①","②","③","④"][index]}</span><p>{choice}</p></button>)}</div><button type="button" className="win10-check-button" disabled={picked===undefined} onClick={()=>setChecked(c=>({...c,[q.number]:true}))}>확인</button>{isChecked&&<div className={"win10-explanation "+(picked===q.answer?"correct":"wrong")}><strong>{picked===q.answer?"정답입니다.":"다시 확인해 보세요."} 정답 {["①","②","③","④"][q.answer]}</strong><p>{q.explanation}</p></div>}</article>})}
+  {questions.map(q=>{const picked=selected[q.number];const isChecked=checked[q.number];return <article className="win10-question-card" key={q.number}><div className="win10-question-title"><span>{q.number}</span><h3>{q.question}</h3></div>{questionFigures[q.number]&&<img src={questionFigures[q.number].src} alt={questionFigures[q.number].alt} style={{width:"100%",height:"auto",margin:"12px 0 18px",borderRadius:12,border:"1px solid #e5e7eb"}} />}<div className="win10-choice-list">{q.choices.map((choice,index)=><button key={choice} type="button" className={"win10-choice "+(picked===index?"selected ":"")+(isChecked&&index===q.answer?"correct ":"")+(isChecked&&picked===index&&picked!==q.answer?"wrong":"")} onClick={()=>{setSelected(c=>({...c,[q.number]:index}));setChecked(c=>({...c,[q.number]:false}));}}><span>{["①","②","③","④"][index]}</span><p>{choice}</p></button>)}</div><button type="button" className="win10-check-button" disabled={picked===undefined} onClick={()=>setChecked(c=>({...c,[q.number]:true}))}>확인</button>{isChecked&&<div className={"win10-explanation "+(picked===q.answer?"correct":"wrong")}><strong>{picked===q.answer?"정답입니다.":"다시 확인해 보세요."} 정답 {["①","②","③","④"][q.answer]}</strong><p>{q.explanation}</p></div>}</article>})}
   </div></section>
  </section>
 }
