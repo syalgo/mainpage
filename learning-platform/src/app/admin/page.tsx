@@ -27,12 +27,12 @@ export default async function AdminPage() {
       <div className="section-heading">
         <span className="eyebrow">ADMIN</span>
         <h1>회원 승인 및 권한 관리</h1>
-        <p>승인 여부와 기본 교재·디미고·대덕소마고·화성시 영재교육원·정보올림피아드·수원하이텍고·컴퓨터활용능력 2급 이용 권한을 각각 설정합니다.</p>
+        <p>기본 교재의 세부 항목과 자격증·입학전형·정보올림피아드 등 필요한 학습 권한을 각각 설정합니다.</p>
       </div>
       <AdminUsersTable initialUsers={users} />
       <div className="pending-box wide">
         <strong>운영 원칙</strong>
-        <p>회원가입 직후에는 모든 과정 권한이 꺼져 있습니다. 학생 확인 후 승인과 필요한 과정만 체크하세요.</p>
+        <p>회원가입 직후에는 모든 과정 권한이 꺼져 있습니다. 학생 확인 후 승인과 필요한 학습 항목만 체크하세요.</p>
       </div>
     </section>
   );
