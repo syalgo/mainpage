@@ -8,7 +8,9 @@ export default function SpreadsheetGeneralPage() {
       title="2과목 스프레드시트 일반"
       description=""
       hideIntro
-      items={[]}
+      items={[
+        { title: "1장 입력 및 편집", description: "", href: "/computer-literacy-2/written/spreadsheet-general/input-editing" },
+      ]}
     />
   );
 }
