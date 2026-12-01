@@ -21,6 +21,10 @@ export async function PATCH(
   const body = (await request.json()) as {
     approved?: boolean;
     basic?: boolean;
+    basicCoding?: boolean;
+    basicProgramming?: boolean;
+    basicPractice?: boolean;
+    basicProblems?: boolean;
     dimigo?: boolean;
     daedeok?: boolean;
     hwaseong?: boolean;
@@ -32,6 +36,10 @@ export async function PATCH(
   const update: Record<string, unknown> = { updatedAt: FieldValue.serverTimestamp() };
   if (typeof body.approved === "boolean") update.approved = body.approved;
   if (typeof body.basic === "boolean") update["permissions.basic"] = body.basic;
+  if (typeof body.basicCoding === "boolean") update["permissions.basicCoding"] = body.basicCoding;
+  if (typeof body.basicProgramming === "boolean") update["permissions.basicProgramming"] = body.basicProgramming;
+  if (typeof body.basicPractice === "boolean") update["permissions.basicPractice"] = body.basicPractice;
+  if (typeof body.basicProblems === "boolean") update["permissions.basicProblems"] = body.basicProblems;
   if (typeof body.dimigo === "boolean") update["permissions.dimigo"] = body.dimigo;
   if (typeof body.daedeok === "boolean") update["permissions.daedeok"] = body.daedeok;
   if (typeof body.hwaseong === "boolean") update["permissions.hwaseong"] = body.hwaseong;
