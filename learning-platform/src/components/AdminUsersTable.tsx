@@ -3,7 +3,18 @@
 import { useState } from "react";
 import type { PlatformUser } from "@/lib/auth-server";
 
-type EditableField = "approved" | "basic" | "dimigo" | "daedeok" | "hwaseong" | "koi" | "suwon" | "computer2";
+type EditableField =
+  | "approved"
+  | "basicCoding"
+  | "basicProgramming"
+  | "basicPractice"
+  | "basicProblems"
+  | "computer2"
+  | "dimigo"
+  | "daedeok"
+  | "suwon"
+  | "hwaseong"
+  | "koi";
 
 export default function AdminUsersTable({ initialUsers }: { initialUsers: PlatformUser[] }) {
   const [users, setUsers] = useState(initialUsers);
@@ -37,6 +48,16 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
     setSavingUid(null);
   }
 
+  const checkbox = (user: PlatformUser, field: Exclude<EditableField, "approved">, label: string) => (
+    <input
+      aria-label={`${user.name} ${label}`}
+      type="checkbox"
+      checked={user.permissions[field]}
+      disabled={user.admin || savingUid === user.uid}
+      onChange={(event) => updateUser(user.uid, field, event.target.checked)}
+    />
+  );
+
   return (
     <>
       {error && <p className="form-error">{error}</p>}
@@ -44,7 +65,25 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
         <table>
           <thead>
             <tr>
-              <th>이름</th><th>이메일</th><th>승인</th><th>기본 교재</th><th>디미고 입학전형 대비</th><th>대덕소마고 입학전형 대비</th><th>화성시 영재교육원 대비</th><th>정보올림피아드 대비</th><th>수원하이텍고 입학전형 대비</th><th>컴퓨터활용능력 2급</th><th>구분</th>
+              <th rowSpan={2}>이름</th>
+              <th rowSpan={2}>이메일</th>
+              <th rowSpan={2}>승인</th>
+              <th colSpan={4}>기본 교재</th>
+              <th colSpan={1}>자격증</th>
+              <th colSpan={3}>입학전형</th>
+              <th rowSpan={2}>정보올림피아드 대비</th>
+              <th rowSpan={2}>화성시 영재교육원 대비</th>
+              <th rowSpan={2}>구분</th>
+            </tr>
+            <tr>
+              <th>코딩 기초</th>
+              <th>프로그래밍 언어</th>
+              <th>실습 자료</th>
+              <th>문제 풀이</th>
+              <th>컴활 2급</th>
+              <th>디미고</th>
+              <th>대덕소마고</th>
+              <th>수원하이텍고</th>
             </tr>
           </thead>
           <tbody>
@@ -52,18 +91,37 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
               <tr key={user.uid}>
                 <td>{user.name}</td>
                 <td>{user.email}</td>
-                <td><input aria-label={`${user.name} 승인`} type="checkbox" checked={user.approved} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "approved", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 기본 교재`} type="checkbox" checked={user.permissions.basic} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "basic", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 디미고 입학전형 대비`} type="checkbox" checked={user.permissions.dimigo} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "dimigo", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 대덕소마고 입학전형 대비`} type="checkbox" checked={user.permissions.daedeok} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "daedeok", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 화성시 영재교육원 대비`} type="checkbox" checked={user.permissions.hwaseong} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "hwaseong", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 정보올림피아드 대비`} type="checkbox" checked={user.permissions.koi} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "koi", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 수원하이텍고 입학전형 대비`} type="checkbox" checked={user.permissions.suwon} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "suwon", event.target.checked)} /></td>
-                <td><input aria-label={`${user.name} 컴퓨터활용능력 2급`} type="checkbox" checked={user.permissions.computer2} disabled={user.admin || savingUid === user.uid} onChange={(event) => updateUser(user.uid, "computer2", event.target.checked)} /></td>
-                <td>{user.admin ? <span className="status approved">관리자</span> : user.approved ? <span className="status approved">승인</span> : <span className="status pending">대기</span>}</td>
+                <td>
+                  <input
+                    aria-label={`${user.name} 승인`}
+                    type="checkbox"
+                    checked={user.approved}
+                    disabled={user.admin || savingUid === user.uid}
+                    onChange={(event) => updateUser(user.uid, "approved", event.target.checked)}
+                  />
+                </td>
+                <td>{checkbox(user, "basicCoding", "코딩 기초")}</td>
+                <td>{checkbox(user, "basicProgramming", "프로그래밍 언어")}</td>
+                <td>{checkbox(user, "basicPractice", "실습 자료")}</td>
+                <td>{checkbox(user, "basicProblems", "문제 풀이")}</td>
+                <td>{checkbox(user, "computer2", "컴퓨터활용능력 2급")}</td>
+                <td>{checkbox(user, "dimigo", "디미고 입학전형 대비")}</td>
+                <td>{checkbox(user, "daedeok", "대덕소마고 입학전형 대비")}</td>
+                <td>{checkbox(user, "suwon", "수원하이텍고 입학전형 대비")}</td>
+                <td>{checkbox(user, "koi", "정보올림피아드 대비")}</td>
+                <td>{checkbox(user, "hwaseong", "화성시 영재교육원 대비")}</td>
+                <td>
+                  {user.admin ? (
+                    <span className="status approved">관리자</span>
+                  ) : user.approved ? (
+                    <span className="status approved">승인</span>
+                  ) : (
+                    <span className="status pending">대기</span>
+                  )}
+                </td>
               </tr>
             ))}
-            {!users.length && <tr><td colSpan={11}>가입 신청자가 아직 없습니다.</td></tr>}
+            {!users.length && <tr><td colSpan={14}>가입 신청자가 아직 없습니다.</td></tr>}
           </tbody>
         </table>
       </div>
