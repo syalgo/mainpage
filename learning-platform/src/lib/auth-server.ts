@@ -6,7 +6,18 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 import { getFirebaseAdminApp } from "@/lib/firebase-admin";
 
-export type CoursePermission = "basic" | "dimigo" | "daedeok" | "hwaseong" | "koi" | "suwon" | "computer2";
+export type CoursePermission =
+  | "basic"
+  | "basicCoding"
+  | "basicProgramming"
+  | "basicPractice"
+  | "basicProblems"
+  | "dimigo"
+  | "daedeok"
+  | "hwaseong"
+  | "koi"
+  | "suwon"
+  | "computer2";
 
 export type PlatformUser = {
   uid: string;
@@ -21,6 +32,17 @@ function normalizeUser(uid: string, email: string, data: Record<string, unknown>
   const permissions = (data.permissions ?? {}) as Record<string, unknown>;
   const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const isBootstrapAdmin = Boolean(adminEmail && email.toLowerCase() === adminEmail);
+  const legacyBasic = Boolean(permissions.basic);
+
+  const basicCoding =
+    (typeof permissions.basicCoding === "boolean" ? permissions.basicCoding : legacyBasic) || isBootstrapAdmin;
+  const basicProgramming =
+    (typeof permissions.basicProgramming === "boolean" ? permissions.basicProgramming : legacyBasic) ||
+    isBootstrapAdmin;
+  const basicPractice =
+    (typeof permissions.basicPractice === "boolean" ? permissions.basicPractice : legacyBasic) || isBootstrapAdmin;
+  const basicProblems =
+    (typeof permissions.basicProblems === "boolean" ? permissions.basicProblems : legacyBasic) || isBootstrapAdmin;
 
   return {
     uid,
@@ -29,7 +51,11 @@ function normalizeUser(uid: string, email: string, data: Record<string, unknown>
     approved: Boolean(data.approved) || isBootstrapAdmin,
     admin: Boolean(data.admin) || isBootstrapAdmin,
     permissions: {
-      basic: Boolean(permissions.basic) || isBootstrapAdmin,
+      basic: legacyBasic || isBootstrapAdmin,
+      basicCoding,
+      basicProgramming,
+      basicPractice,
+      basicProblems,
       dimigo:
         (typeof permissions.dimigo === "boolean" ? permissions.dimigo : Boolean(permissions.specialized)) ||
         isBootstrapAdmin,
