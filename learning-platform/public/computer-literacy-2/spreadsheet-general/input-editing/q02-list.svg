@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520"><style>text{font-family:Arial,sans-serif;fill:#222}.t{font-size:30px;font-weight:700}.m{font-size:20px}.g{stroke:#999;stroke-width:1}.sel{fill:none;stroke:#107c41;stroke-width:4}</style><rect width="760" height="520" fill="#fff"/><text x="30" y="45" class="t">대표기출 2번 보기</text><rect x="70" y="85" width="560" height="350" fill="#fff" stroke="#777"/><rect x="70" y="85" width="560" height="44" fill="#e8eaed"/><rect x="70" y="85" width="70" height="350" fill="#e8eaed"/><g class="g"><line x1="140" y1="85" x2="140" y2="435"/><line x1="280" y1="85" x2="280" y2="435"/><line x1="420" y1="85" x2="420" y2="435"/><line x1="560" y1="85" x2="560" y2="435"/><line x1="630" y1="85" x2="630" y2="435"/><line x1="70" y1="129" x2="630" y2="129"/><line x1="70" y1="173" x2="630" y2="173"/><line x1="70" y1="217" x2="630" y2="217"/><line x1="70" y1="261" x2="630" y2="261"/><line x1="70" y1="305" x2="630" y2="305"/><line x1="70" y1="349" x2="630" y2="349"/><line x1="70" y1="393" x2="630" y2="393"/><line x1="70" y1="435" x2="630" y2="435"/></g><text x="210" y="116" class="m">A</text><text x="350" y="116" class="m">B</text><text x="490" y="116" class="m">C</text><text x="100" y="160" class="m">1</text><text x="205" y="160" class="m">과목</text><text x="345" y="160" class="m">성적</text><text x="100" y="204" class="m">2</text><text x="190" y="204" class="m">컴퓨터</text><text x="360" y="204" class="m">90</text><text x="100" y="248" class="m">3</text><text x="200" y="248" class="m">전자</text><text x="360" y="248" class="m">85</text><text x="100" y="292" class="m">4</text><text x="185" y="292" class="m">프로그램</text><text x="360" y="292" class="m">70</text><rect x="140" y="305" width="140" height="44" class="sel"/><rect x="140" y="349" width="170" height="120" fill="#fff" stroke="#555"/><rect x="140" y="349" width="170" height="40" fill="#1a73e8"/><text x="165" y="376" class="m" fill="#fff">컴퓨터</text><text x="165" y="416" class="m">전자</text><text x="165" y="456" class="m">프로그램</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410">
+<style>text{font-family:Arial,sans-serif;fill:#222}.m{font-size:18px}.g{stroke:#999;stroke-width:1}.sel{fill:none;stroke:#107c41;stroke-width:4}</style>
+<rect width="680" height="410" fill="#fff"/>
+<rect x="55" y="35" width="560" height="330" fill="#fff" stroke="#777"/>
+<rect x="55" y="35" width="560" height="42" fill="#e8eaed"/>
+<rect x="55" y="35" width="65" height="330" fill="#e8eaed"/>
+<g class="g">
+<line x1="120" y1="35" x2="120" y2="365"/><line x1="260" y1="35" x2="260" y2="365"/><line x1="400" y1="35" x2="400" y2="365"/><line x1="540" y1="35" x2="540" y2="365"/><line x1="615" y1="35" x2="615" y2="365"/>
+<line x1="55" y1="77" x2="615" y2="77"/><line x1="55" y1="119" x2="615" y2="119"/><line x1="55" y1="161" x2="615" y2="161"/><line x1="55" y1="203" x2="615" y2="203"/><line x1="55" y1="245" x2="615" y2="245"/><line x1="55" y1="287" x2="615" y2="287"/><line x1="55" y1="329" x2="615" y2="329"/><line x1="55" y1="365" x2="615" y2="365"/>
+</g>
+<text x="190" y="64" class="m">A</text><text x="330" y="64" class="m">B</text><text x="470" y="64" class="m">C</text>
+<text x="83" y="106" class="m">1</text><text x="83" y="148" class="m">2</text><text x="83" y="190" class="m">3</text><text x="83" y="232" class="m">4</text><text x="83" y="274" class="m">5</text><text x="83" y="316" class="m">6</text><text x="83" y="355" class="m">7</text>
+<text x="185" y="106" class="m">과목</text><text x="325" y="106" class="m">성적</text>
+<text x="170" y="148" class="m">컴퓨터</text><text x="340" y="148" class="m">90</text>
+<text x="180" y="190" class="m">전자</text><text x="340" y="190" class="m">85</text>
+<text x="165" y="232" class="m">프로그램</text><text x="340" y="232" class="m">70</text>
+<rect x="120" y="245" width="140" height="42" class="sel"/>
+<rect x="120" y="287" width="170" height="115" fill="#fff" stroke="#555"/>
+<rect x="120" y="287" width="170" height="38" fill="#1a73e8"/>
+<text x="145" y="313" class="m" fill="#fff">컴퓨터</text><text x="145" y="350" class="m">전자</text><text x="145" y="387" class="m">프로그램</text>
+</svg>
