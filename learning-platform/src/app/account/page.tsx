@@ -11,6 +11,8 @@ export default async function AccountPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
+  const available = (value: boolean) => user.admin || value ? "이용 가능" : "권한 없음";
+
   return (
     <section className="account-page">
       <span className="eyebrow">MY ACCOUNT</span>
@@ -18,13 +20,16 @@ export default async function AccountPage() {
       <p className="muted">{user.email}</p>
       <div className="account-status-card">
         <div><span>가입 상태</span><strong>{user.approved ? "승인 완료" : "관리자 승인 대기"}</strong></div>
-        <div><span>기본 교재</span><strong>{user.admin || user.permissions.basic ? "이용 가능" : "권한 없음"}</strong></div>
-        <div><span>디미고 입학전형 대비</span><strong>{user.admin || user.permissions.dimigo ? "이용 가능" : "권한 없음"}</strong></div>
-        <div><span>대덕소마고 입학전형 대비</span><strong>{user.admin || user.permissions.daedeok ? "이용 가능" : "권한 없음"}</strong></div>
-        <div><span>화성시 영재교육원 대비</span><strong>{user.admin || user.permissions.hwaseong ? "이용 가능" : "권한 없음"}</strong></div>
-        <div><span>정보올림피아드 대비</span><strong>{user.admin || user.permissions.koi ? "이용 가능" : "권한 없음"}</strong></div>
-        <div><span>수원하이텍고 입학전형 대비</span><strong>{user.admin || user.permissions.suwon ? "이용 가능" : "권한 없음"}</strong></div>
-        <div><span>컴퓨터활용능력 2급</span><strong>{user.admin || user.permissions.computer2 ? "이용 가능" : "권한 없음"}</strong></div>
+        <div><span>기본 교재 · 코딩 기초</span><strong>{available(user.permissions.basicCoding)}</strong></div>
+        <div><span>기본 교재 · 프로그래밍 언어</span><strong>{available(user.permissions.basicProgramming)}</strong></div>
+        <div><span>기본 교재 · 실습 자료</span><strong>{available(user.permissions.basicPractice)}</strong></div>
+        <div><span>기본 교재 · 문제 풀이</span><strong>{available(user.permissions.basicProblems)}</strong></div>
+        <div><span>자격증 · 컴퓨터활용능력 2급</span><strong>{available(user.permissions.computer2)}</strong></div>
+        <div><span>입학전형 · 디미고</span><strong>{available(user.permissions.dimigo)}</strong></div>
+        <div><span>입학전형 · 대덕소마고</span><strong>{available(user.permissions.daedeok)}</strong></div>
+        <div><span>입학전형 · 수원하이텍고</span><strong>{available(user.permissions.suwon)}</strong></div>
+        <div><span>정보올림피아드 대비</span><strong>{available(user.permissions.koi)}</strong></div>
+        <div><span>화성시 영재교육원 대비</span><strong>{available(user.permissions.hwaseong)}</strong></div>
       </div>
       <div className="hero-actions">
         <Link className="secondary-button" href="/">메인으로</Link>
