@@ -25,6 +25,7 @@ export default async function AccountPage() {
         <div><span>기본 교재 · 실습 자료</span><strong>{available(user.permissions.basicPractice)}</strong></div>
         <div><span>기본 교재 · 문제 풀이</span><strong>{available(user.permissions.basicProblems)}</strong></div>
         <div><span>자격증 · 컴퓨터활용능력 2급</span><strong>{available(user.permissions.computer2)}</strong></div>
+        <div><span>자격증 · AP Computer Science A</span><strong>{available(user.permissions.apCSA)}</strong></div>
         <div><span>입학전형 · 디미고</span><strong>{available(user.permissions.dimigo)}</strong></div>
         <div><span>입학전형 · 대덕소마고</span><strong>{available(user.permissions.daedeok)}</strong></div>
         <div><span>입학전형 · 수원하이텍고</span><strong>{available(user.permissions.suwon)}</strong></div>
