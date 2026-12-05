@@ -12,6 +12,7 @@ export default function CertificationsPage() {
           href: "/computer-literacy-2",
           permission: "computer2",
         },
+        { title: "AP Computer Science A", description: "2027 AP 시험 대비 · Java · 4개 Unit", href: "/ap-csa", permission: "apCSA" },
       ]}
     />
   );
