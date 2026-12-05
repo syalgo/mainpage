@@ -10,6 +10,7 @@ type EditableField =
   | "basicPractice"
   | "basicProblems"
   | "computer2"
+  | "apCSA"
   | "dimigo"
   | "daedeok"
   | "suwon"
@@ -69,7 +70,7 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
               <th rowSpan={2}>이메일</th>
               <th rowSpan={2}>승인</th>
               <th colSpan={4}>기본 교재</th>
-              <th colSpan={1}>자격증</th>
+              <th colSpan={2}>자격증</th>
               <th colSpan={3}>입학전형</th>
               <th rowSpan={2}>정보올림피아드 대비</th>
               <th rowSpan={2}>화성시 영재교육원 대비</th>
@@ -81,6 +82,7 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
               <th>실습 자료</th>
               <th>문제 풀이</th>
               <th>컴활 2급</th>
+              <th>AP CSA</th>
               <th>디미고</th>
               <th>대덕소마고</th>
               <th>수원하이텍고</th>
@@ -105,6 +107,7 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
                 <td>{checkbox(user, "basicPractice", "실습 자료")}</td>
                 <td>{checkbox(user, "basicProblems", "문제 풀이")}</td>
                 <td>{checkbox(user, "computer2", "컴퓨터활용능력 2급")}</td>
+                <td>{checkbox(user, "apCSA", "AP Computer Science A")}</td>
                 <td>{checkbox(user, "dimigo", "디미고 입학전형 대비")}</td>
                 <td>{checkbox(user, "daedeok", "대덕소마고 입학전형 대비")}</td>
                 <td>{checkbox(user, "suwon", "수원하이텍고 입학전형 대비")}</td>
@@ -121,7 +124,7 @@ export default function AdminUsersTable({ initialUsers }: { initialUsers: Platfo
                 </td>
               </tr>
             ))}
-            {!users.length && <tr><td colSpan={14}>가입 신청자가 아직 없습니다.</td></tr>}
+            {!users.length && <tr><td colSpan={15}>가입 신청자가 아직 없습니다.</td></tr>}
           </tbody>
         </table>
       </div>
