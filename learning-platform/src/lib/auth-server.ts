@@ -17,7 +17,8 @@ export type CoursePermission =
   | "hwaseong"
   | "koi"
   | "suwon"
-  | "computer2";
+  | "computer2"
+  | "apCSA";
 
 export type PlatformUser = {
   uid: string;
@@ -68,6 +69,7 @@ function normalizeUser(uid: string, email: string, data: Record<string, unknown>
       koi: Boolean(permissions.koi) || isBootstrapAdmin,
       suwon: Boolean(permissions.suwon) || isBootstrapAdmin,
       computer2: Boolean(permissions.computer2) || isBootstrapAdmin,
+      apCSA: Boolean(permissions.apCSA) || isBootstrapAdmin,
     },
   };
 }
