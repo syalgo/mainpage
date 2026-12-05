@@ -31,6 +31,7 @@ export async function PATCH(
     koi?: boolean;
     suwon?: boolean;
     computer2?: boolean;
+    apCSA?: boolean;
   };
 
   const update: Record<string, unknown> = { updatedAt: FieldValue.serverTimestamp() };
@@ -47,6 +48,7 @@ export async function PATCH(
   if (typeof body.suwon === "boolean") update["permissions.suwon"] = body.suwon;
   if (typeof body.computer2 === "boolean") update["permissions.computer2"] = body.computer2;
 
+  if (typeof body.apCSA === "boolean") update["permissions.apCSA"] = body.apCSA;
   await getFirestore(app).collection("users").doc(uid).update(update);
   return NextResponse.json({ ok: true });
 }
