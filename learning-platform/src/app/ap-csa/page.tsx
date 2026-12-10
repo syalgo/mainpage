@@ -9,5 +9,5 @@ export default async function APPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
   if (!user.approved || (!user.admin && !user.permissions.apCSA)) return <section className="access-state"><h1>AP CSA 과정 이용 권한이 없습니다.</h1><Link href="/account">내 권한 확인</Link></section>;
-  return <Lesson units={units as Parameters<typeof Lesson>[0]["units"]}/>;
+  return <Lesson storageScope={user.uid} units={units as Parameters<typeof Lesson>[0]["units"]}/>;
 }
