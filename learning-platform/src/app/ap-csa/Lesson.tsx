@@ -4,7 +4,7 @@ import Link from "next/link";
 import UnitOne from "./UnitOne";
 import LevelTest from "./LevelTest";
 type Unit = {title:string;weight:string;topics:string[][];q:[string,string[],number,string];frq:string[]};
-export default function Lesson({units}:{units:Unit[]}) {
+export default function Lesson({units,storageScope}:{units:Unit[];storageScope:string}) {
   const [view,setView]=useState("intro");
   const [answers,setAnswers]=useState<Record<number,number>>({});
   const [checked,setChecked]=useState<Record<number,boolean>>({});
@@ -19,6 +19,6 @@ export default function Lesson({units}:{units:Unit[]}) {
   {view==="intro"&&<><article className="content-card"><h2>2027 AP CSA 시험 안내</h2><p>2027년 5월 12일 · 180분 · 객관식 42문항(55%), 서술형 4문항(45%). Java 기반 시험입니다.</p><p>본 자료는 자체 제작한 입문 요약 및 연습문제이며 공식 기출문제가 아닙니다. 공식 자료와 병행하세요.</p><p><a href="https://apcentral.collegeboard.org/courses/ap-computer-science-a" target="_blank" rel="noreferrer">College Board 공식 교육과정</a> · <a href="https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions" target="_blank" rel="noreferrer">공식 기출 및 채점 기준</a></p></article><div className="content-grid">{units.map((u,i)=><button key={i} className="content-card" style={{textAlign:"left",cursor:"pointer"}} onClick={()=>setView(String(i))}><span className="content-number">Unit {i+1} · {u.weight}</span><h2>{u.title}</h2><p>핵심 이론 {u.topics.length}개 · Java 예제 · 연습문제</p></button>)}</div></>}
   {active&&idx===0&&<UnitOne/>}
   {active&&idx!==0&&<><h2>Unit {idx+1}. {units[idx].title} ({units[idx].weight})</h2><div style={{display:"grid",gap:12}}>{units[idx].topics.map(([t,d,c],j)=><article className="content-card" key={j}><h3>{j+1}. {t}</h3><p>{d}</p><pre style={codeStyle}>{c}</pre></article>)}</div>{quiz(units[idx],idx)}{frq(units[idx],idx)}</>}
-  {view==="level"&&<LevelTest/>}{view==="mcq"&&units.map(quiz)}{view==="frq"&&units.map(frq)}
+  {view==="level"&&<LevelTest storageScope={storageScope}/>}{view==="mcq"&&units.map(quiz)}{view==="frq"&&units.map(frq)}
   </section>;
 }
