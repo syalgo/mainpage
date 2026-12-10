@@ -5,7 +5,7 @@ import UnitOne from "./UnitOne";
 import LevelTest from "./LevelTest";
 type Unit = {title:string;weight:string;topics:string[][];q:[string,string[],number,string];frq:string[]};
 export default function Lesson({units,storageScope}:{units:Unit[];storageScope:string}) {
-  const [view,setView]=useState("intro");
+  const [view,setView]=useState("level");
   const [answers,setAnswers]=useState<Record<number,number>>({});
   const [checked,setChecked]=useState<Record<number,boolean>>({});
   const [drafts,setDrafts]=useState<Record<number,string>>({});
