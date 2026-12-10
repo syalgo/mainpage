@@ -1,0 +1,60 @@
+"use client";
+import {useState,useEffect} from "react";
+const mcq: [string,string[]][] = [
+["What is printed by 9 / 4 + 0.5?",["2","2.5","2.75","3.0"]],
+["What is (int) -3.9?",["-4","-3","3","4"]],
+["What is \"computer\".substring(1, 4)?",["com","omp","ompu","put"]],
+["Which compares String contents?",["a == b","a.equals(b)","a = b","a.compare(b)"]],
+["What is Math.abs(-7) + Math.max(2, 5)?",["-2","7","9","12"]],
+["Which produces integers 1 through 6 uniformly?",["(int)Math.random()*6+1","(int)(Math.random()*6)+1","(int)(Math.random()*5)+1","(int)(Math.random()*6)"]],
+["What is printed? int x=4; x+=3; x*=2; System.out.print(x);",["10","11","14","16"]],
+["What is !(x > 3 && x < 9) equivalent to?",["x <= 3 || x >= 9","x < 3 && x > 9","x >= 3 || x <= 9","x <= 3 && x >= 9"]],
+["What is printed? for(int i=1;i<5;i+=2) System.out.print(i);",["13","135","24","1234"]],
+["What is s after int s=0; for(int i=1;i<=4;i++) s+=i;",["6","10","15","4"]],
+["How many times does the inner body execute? for(int i=0;i<3;i++) for(int j=0;j<2;j++) {}",["3","5","6","9"]],
+["What is printed? int x=8; while(x>2) x/=2; System.out.print(x);",["1","2","4","8"]],
+["If x=5, what is x>0 && x%2==0?",["true","false","5","Compilation error"]],
+["Which is a valid constructor for class Book?",["public void Book() {}","public Book() {}","public int Book() {}","public book() {}"]],
+["Why declare an instance variable private?",["To prevent all updates","To allow direct access from every class","To encapsulate state","To make it static"]],
+["Which method signature accepts an int and returns a boolean?",["public int test(boolean n)","public boolean test(int n)","public void test(int n)","public boolean test()"]],
+["Given int[] a={4,7,9}, what is a[a.length-1]?",["4","7","9","3"]],
+["Which loop visits every valid index of a non-null array a?",["i=0; i<=a.length; i++","i=1; i<a.length; i++","i=0; i<a.length; i++","i=0; i<a.length-1; i++"]],
+["Given ArrayList<String> a containing A,B,C, what remains after a.remove(1)?",["B,C","A,C","A,B","A,B,C"]],
+["Given ArrayList<Integer> a containing 2,4,6, what is a.get(1)?",["2","4","6","1"]],
+["Given int[][] a={{1,2},{3,4},{5,6}}, what is a[2][1]?",["2","4","5","6"]],
+["For a rectangular int[][] grid with 3 rows and 4 columns, what is grid.length?",["3","4","7","12"]],
+["Which search requires sorted data?",["Linear search","Binary search","Both","Neither"]],
+["What does f(3) return? int f(int n){if(n<=1)return 1;return n*f(n-1);}",["3","4","6","9"]]
+];
+const frq=[
+{title:"Methods and Control Structures",prompt:"Write a method countMatches(String text, String target) that counts occurrences of target in text, including overlapping occurrences. target is nonempty. Example: countMatches(\"aaaa\", \"aa\") returns 3.",starter:"public int countMatches(String text, String target) {\n\n}",lines:["public int countMatches(String text, String target) {","    int count = 0;","    for ({{}}) {","        if ({{}}) {","            {{}}","        }","    }","    return {{}};","}"]},
+{title:"Class Design",prompt:"Write the complete class Ticket. It stores a private String name and private int price. Its constructor accepts both values. getPrice returns the price. discount(int amount) reduces the price by amount, but never below zero. Assume amount is nonnegative.",starter:"public class Ticket {\n\n}",lines:["public class Ticket {","    {{}}","    {{}}","    public Ticket(String n, int p) {","        {{}}","        {{}}","    }","    public int getPrice() {","        {{}}","    }","    public void discount(int amount) {","        {{}}","    }","}"]},
+{title:"Data Analysis with ArrayList",prompt:"Write removeShort(ArrayList<String> words, int minLength), which removes all strings shorter than minLength from words in place, preserving the order of remaining strings. Assume words and its elements are non-null.",starter:"public void removeShort(ArrayList<String> words, int minLength) {\n\n}",lines:["public void removeShort(ArrayList<String> words, int minLength) {","    for ({{}}) {","        if ({{}}) {","            {{}}","        }","    }","}"]},
+{title:"2D Array",prompt:"Write rowWithLargestSum(int[][] grid), which returns the index of the row with the largest sum. In a tie return the smallest index. Assume grid is rectangular, nonempty, and all row sums fit in int. Example: {{-4,-2},{1,2},{2,1}} returns 1.",starter:"public int rowWithLargestSum(int[][] grid) {\n\n}",lines:["public int rowWithLargestSum(int[][] grid) {","    int best = 0;","    int bestSum = Integer.MIN_VALUE;","    for ({{}}) {","        int sum = 0;","        for ({{}}) {","            {{}}","        }","        if ({{}}) {","            {{}}","            {{}}","        }","    }","    return {{}};","}"]}
+];
+type Response={code:string;guided:boolean;before:string; switchedAt?:number;blanks:Record<number,string>};
+type Attempt={name:string;start:number;end:number|null;index:number;answers:Record<number,number>;responses:Response[]};
+const key="systudy-ap-csa-diagnostic-v1";
+const blank=(line:string)=>line.includes("{{}}");
+const completed=(r:Response)=>r.guided?Object.values(r.blanks).some(v=>v.trim()):r.code.trim()!==""&&r.code.trim()!==frq[0].starter.trim();
+function guidedCode(i:number,r:Response){return frq[i].lines.map((line,j)=>line.replace("{{}}",r.blanks[j]||"____")).join("\n")}
+export default function LevelTest(){
+ const [attempt,setAttempt]=useState<Attempt|null>(null),[name,setName]=useState(""),[ready,setReady]=useState(false),[now,setNow]=useState(0),[warning,setWarning]=useState("");
+ useEffect(()=>{try{const raw=localStorage.getItem(key);if(raw)setAttempt(JSON.parse(raw));}catch{setWarning("저장된 답안을 불러올 수 없습니다.");}setNow(Date.now());setReady(true);const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
+ useEffect(()=>{if(ready&&attempt)try{localStorage.setItem(key,JSON.stringify(attempt))}catch{setWarning("브라우저 저장 실패: 시험 종료 후 반드시 답안을 다운로드하세요.")}},[attempt,ready]);
+ useEffect(()=>{if(attempt&&!attempt.end&&now>=attempt.start+110*60000)setAttempt(a=>a&&!a.end?{...a,end:a.start+110*60000}:a)},[now,attempt]);
+ const update=(fn:(a:Attempt)=>Attempt)=>setAttempt(a=>a&&!a.end?fn(a):a);
+ const start=()=>{if(!name.trim())return;const t=Date.now();setNow(t);setAttempt({name:name.trim(),start:t,end:null,index:0,answers:{},responses:frq.map(f=>({code:f.starter,guided:false,before:"",blanks:{}}))})};
+ const report=()=>{if(!attempt)return [];return ["AP CSA LEVEL TEST / V1","Student: "+attempt.name,"Started: "+new Date(attempt.start).toLocaleString("ko-KR"),"Finished: "+new Date(attempt.end||Date.now()).toLocaleString("ko-KR"),"MCQ Answers (manual grading)",...mcq.map((_,i)=>String(i+1).padStart(2,"0")+". "+(attempt.answers[i]===undefined?"Unanswered":String.fromCharCode(65+attempt.answers[i]))),...frq.flatMap((f,i)=>{const r=attempt.responses[i];return ["","FRQ "+(i+1)+" / "+f.title,f.prompt,"Mode: "+(r.guided?"Guided (hint used)":"Independent"),...(r.guided?["Before hint:",...r.before.split("\n"),"Guided response:",...guidedCode(i,r).split("\n")]:r.code.split("\n"))]})]};
+ const save=(blob:Blob,filename:string)=>{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ const png=()=>{const lines=report(),c=document.createElement("canvas"),ctx=c.getContext("2d");if(!ctx)return;ctx.font="18px monospace";const wrapped=lines.flatMap(l=>{const parts:string[]=[];let s="";for(const ch of l){if(ctx.measureText(s+ch).width>1040){parts.push(s);s="    "+ch}else s+=ch}parts.push(s);return parts});const pages=Math.ceil(wrapped.length/42);for(let p=0;p<pages;p++){const chunk=wrapped.slice(p*42,(p+1)*42);c.width=1120;c.height=120+chunk.length*26;ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#172033";ctx.font="bold 22px sans-serif";ctx.fillText("AP CSA · "+attempt?.name+" · "+(p+1)+"/"+pages,40,42);ctx.font="18px monospace";chunk.forEach((l,j)=>ctx.fillText(l,40,84+j*26));const url=c.toDataURL("image/png");const a=document.createElement("a");a.href=url;a.download="AP-CSA-"+(p+1)+".png";a.click()}};
+ if(!ready)return <p>불러오는 중...</p>;
+ if(!attempt)return <article className="content-card"><h2>AP CSA Level Test</h2><p>MCQ 24문항 · FRQ 4문항 · 총 110분. 공식 기출이 아닌 자체 진단평가입니다.</p><p>FRQ는 직접 작성으로 시작하며 어려우면 빈칸·줄 채우기로 전환할 수 있습니다. 전환 전 답안은 보존됩니다. 채점은 교사가 진행합니다.</p><label>학생 이름 <input value={name} maxLength={60} onChange={e=>setName(e.target.value)}/></label> <button className="primary-button" disabled={!name.trim()} onClick={start}>시험 시작</button></article>;
+ if(attempt.end)return <article className="content-card"><h2>시험 마감 완료</h2><p>답안이 잠겼습니다. 현재 브라우저에만 보관되므로 파일을 다운로드하여 선생님에게 전달하세요.</p><button className="primary-button" onClick={png}>답안 이미지(PNG) 다운로드</button> <button className="secondary-button" onClick={()=>save(new Blob([JSON.stringify(attempt,null,2)],{type:"application/json"}),"AP-CSA-answer.json")}>원본 답안 다운로드</button> <button className="secondary-button" onClick={()=>save(new Blob([report().join("\n")],{type:"text/plain;charset=utf-8"}),"AP-CSA-answer.txt")}>텍스트 다운로드</button><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{report().join("\n")}</pre><button className="secondary-button" onClick={()=>{if(confirm("다운로드를 완료했나요? 현재 브라우저의 기록을 지우고 새 시험을 시작합니다.")){localStorage.removeItem(key);setAttempt(null);setName("")}}}>새 시험</button></article>;
+ const i=attempt.index,j=i-mcq.length,f=frq[j],r=attempt.responses[j],seconds=Math.max(0,Math.ceil((attempt.start+110*60000-now)/1000));
+ const setIndex=(n:number)=>update(a=>({...a,index:n}));
+ const setResponse=(fn:(r:Response)=>Response)=>update(a=>({...a,responses:a.responses.map((v,k)=>k===j?fn(v):v)}));
+ return <article className="content-card"><h2>Level Test · {attempt.name}</h2><p role="status">남은 시간 {Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")} · MCQ {Object.keys(attempt.answers).length}/24 · {i+1}/28</p>{warning&&<p role="alert">{warning}</p>}<nav aria-label="문항 이동" style={{display:"flex",gap:6,flexWrap:"wrap"}}>{Array.from({length:28},(_,k)=><button key={k} className={i===k?"primary-button":"secondary-button"} onClick={()=>setIndex(k)}>{k<24?k+1:"F"+(k-23)}{k<24?attempt.answers[k]!==undefined?" ✓":"":attempt.responses[k-24].guided?" H":""}</button>)}</nav><hr/>
+ {i<24?<><h3>MCQ {i+1}</h3><p style={{whiteSpace:"pre-wrap"}}>{mcq[i][0]}</p>{mcq[i][1].map((o,k)=><label key={k} style={{display:"block",padding:"10px 0"}}><input type="radio" name={"mcq"+i} checked={attempt.answers[i]===k} onChange={()=>update(a=>({...a,answers:{...a.answers,[i]:k}}))}/> {String.fromCharCode(65+k)}. {o}</label>)}</>:<><h3>FRQ {j+1} · {f.title}</h3><p>{f.prompt}</p><p>{r.guided?"Guided response · 힌트 사용":"Independent response · 직접 작성"}</p>{!r.guided?<><textarea aria-label="Java answer" value={r.code} onChange={e=>setResponse(v=>({...v,code:e.target.value}))} spellCheck={false} autoComplete="off" rows={16} style={{width:"100%",fontFamily:"monospace",fontSize:15,boxSizing:"border-box",tabSize:4}}/><button className="secondary-button" onClick={()=>{if(confirm("힌트 사용이 기록되고 현재 답안이 보존됩니다. 전환할까요?"))setResponse(v=>({...v,guided:true,before:v.code,switchedAt:Date.now()}))}}>빈칸·줄 채우기로 전환</button></>:<div style={{fontFamily:"monospace",overflowX:"auto",lineHeight:2}}>{f.lines.map((line,k)=><div key={k} style={{whiteSpace:"pre"}}>{blank(line)?<>{line.split("{{}}")[0]}<input aria-label={"Blank "+(k+1)} value={r.blanks[k]||""} onChange={e=>setResponse(v=>({...v,blanks:{...v.blanks,[k]:e.target.value}}))} spellCheck={false} autoComplete="off" style={{fontFamily:"monospace",minWidth:180,width:"45%"}}/>{line.split("{{}}")[1]}</>:line}</div>)}</div>}</>}
+ <hr/><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="secondary-button" disabled={i===0} onClick={()=>setIndex(i-1)}>이전</button><button className="secondary-button" disabled={i===27} onClick={()=>setIndex(i+1)}>다음</button><button className="primary-button" onClick={()=>{if(confirm("시험을 마감하면 답안을 수정할 수 없습니다. 제출할까요?"))update(a=>({...a,end:Date.now()}))}}>시험 마감</button></div></article>
+}
