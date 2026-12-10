@@ -34,18 +34,18 @@ const frq=[
 ];
 type Response={code:string;guided:boolean;before:string; switchedAt?:number;blanks:Record<number,string>};
 type Attempt={name:string;start:number;end:number|null;index:number;answers:Record<number,number>;responses:Response[]};
-const key="systudy-ap-csa-diagnostic-v1";
+
 const blank=(line:string)=>line.includes("{{}}");
-const completed=(r:Response)=>r.guided?Object.values(r.blanks).some(v=>v.trim()):r.code.trim()!==""&&r.code.trim()!==frq[0].starter.trim();
 function guidedCode(i:number,r:Response){return frq[i].lines.map((line,j)=>line.replace("{{}}",r.blanks[j]||"____")).join("\n")}
-export default function LevelTest(){
+export default function LevelTest({storageScope}:{storageScope:string}){
+ const key="systudy-ap-csa-diagnostic-v1:"+storageScope;
  const [attempt,setAttempt]=useState<Attempt|null>(null),[name,setName]=useState(""),[ready,setReady]=useState(false),[now,setNow]=useState(0),[warning,setWarning]=useState("");
- useEffect(()=>{try{const raw=localStorage.getItem(key);if(raw)setAttempt(JSON.parse(raw));}catch{setWarning("저장된 답안을 불러올 수 없습니다.");}setNow(Date.now());setReady(true);const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
- useEffect(()=>{if(ready&&attempt)try{localStorage.setItem(key,JSON.stringify(attempt))}catch{setWarning("브라우저 저장 실패: 시험 종료 후 반드시 답안을 다운로드하세요.")}},[attempt,ready]);
- useEffect(()=>{if(attempt&&!attempt.end&&now>=attempt.start+110*60000)setAttempt(a=>a&&!a.end?{...a,end:a.start+110*60000}:a)},[now,attempt]);
+ useEffect(()=>{try{const raw=localStorage.getItem(key);if(raw)setAttempt(JSON.parse(raw));}catch{setWarning("저장된 답안을 불러올 수 없습니다.");}setNow(Date.now());setReady(true);const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[key]);
+ useEffect(()=>{if(ready&&attempt)try{localStorage.setItem(key,JSON.stringify(attempt))}catch{setWarning("브라우저 저장 실패: 시험 종료 후 반드시 답안을 다운로드하세요.")}},[attempt,ready,key]);
+ useEffect(()=>{if(attempt&&!attempt.end&&now>0&&now>=attempt.start+110*60000)setAttempt(a=>a&&!a.end?{...a,end:a.start+110*60000}:a)},[now,attempt]);
  const update=(fn:(a:Attempt)=>Attempt)=>setAttempt(a=>a&&!a.end?fn(a):a);
  const start=()=>{if(!name.trim())return;const t=Date.now();setNow(t);setAttempt({name:name.trim(),start:t,end:null,index:0,answers:{},responses:frq.map(f=>({code:f.starter,guided:false,before:"",blanks:{}}))})};
- const report=()=>{if(!attempt)return [];return ["AP CSA LEVEL TEST / V1","Student: "+attempt.name,"Started: "+new Date(attempt.start).toLocaleString("ko-KR"),"Finished: "+new Date(attempt.end||Date.now()).toLocaleString("ko-KR"),"MCQ Answers (manual grading)",...mcq.map((_,i)=>String(i+1).padStart(2,"0")+". "+(attempt.answers[i]===undefined?"Unanswered":String.fromCharCode(65+attempt.answers[i]))),...frq.flatMap((f,i)=>{const r=attempt.responses[i];return ["","FRQ "+(i+1)+" / "+f.title,f.prompt,"Mode: "+(r.guided?"Guided (hint used)":"Independent"),...(r.guided?["Before hint:",...r.before.split("\n"),"Guided response:",...guidedCode(i,r).split("\n")]:r.code.split("\n"))]})]};
+ const report=()=>{if(!attempt)return [];return ["AP CSA LEVEL TEST / V1","Student: "+attempt.name,"Started: "+new Date(attempt.start).toLocaleString("ko-KR"),"Finished: "+new Date(attempt.end||Date.now()).toLocaleString("ko-KR"),"MCQ Answers (manual grading)",...mcq.map((_,i)=>String(i+1).padStart(2,"0")+". "+(attempt.answers[i]===undefined?"Unanswered":String.fromCharCode(65+attempt.answers[i]))),...frq.flatMap((f,i)=>{const r=attempt.responses[i];return ["","FRQ "+(i+1)+" / "+f.title,f.prompt,"Mode: "+(r.guided?"Guided (hint used)":"Independent"),...(r.switchedAt?["Hint opened: "+new Date(r.switchedAt).toLocaleString("ko-KR")]:[]),...(r.guided?["Before hint:",...r.before.split("\n"),"Guided response:",...guidedCode(i,r).split("\n")]:r.code.split("\n"))]})]};
  const save=(blob:Blob,filename:string)=>{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
  const png=()=>{const lines=report(),c=document.createElement("canvas"),ctx=c.getContext("2d");if(!ctx)return;ctx.font="18px monospace";const wrapped=lines.flatMap(l=>{const parts:string[]=[];let s="";for(const ch of l){if(ctx.measureText(s+ch).width>1040){parts.push(s);s="    "+ch}else s+=ch}parts.push(s);return parts});const pages=Math.ceil(wrapped.length/42);for(let p=0;p<pages;p++){const chunk=wrapped.slice(p*42,(p+1)*42);c.width=1120;c.height=120+chunk.length*26;ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#172033";ctx.font="bold 22px sans-serif";ctx.fillText("AP CSA · "+attempt?.name+" · "+(p+1)+"/"+pages,40,42);ctx.font="18px monospace";chunk.forEach((l,j)=>ctx.fillText(l,40,84+j*26));const url=c.toDataURL("image/png");const a=document.createElement("a");a.href=url;a.download="AP-CSA-"+(p+1)+".png";a.click()}};
  if(!ready)return <p>불러오는 중...</p>;
